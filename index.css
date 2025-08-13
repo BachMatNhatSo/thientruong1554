@@ -1,0 +1,449 @@
+:root {
+  --background-color: #0a0a0a;
+  --surface-color: #141414;
+  --primary-color: #e50914;
+  --primary-variant-color: #f40612;
+  --text-color: #e0e0e0;
+  --text-secondary-color: #a0a0a0;
+  --border-color: #2a2a2a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+  font-family: 'Audiowide', sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  line-height: 1.5;
+  font-size: 13px;
+}
+
+#root {
+  max-width: 700px;
+  margin: 1rem auto;
+  padding: 1rem;
+}
+
+h1 {
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 5px rgba(229, 9, 20, 0.4), 0 0 10px rgba(229, 9, 20, 0.2);
+}
+
+h2.form-title {
+  color: var(--text-color);
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+p.intro {
+    text-align: center;
+    color: var(--text-secondary-color);
+    margin-bottom: 2rem;
+    font-size: 1rem;
+}
+
+.start-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.start-menu .update-check-button {
+    margin-top: 1.5rem;
+    background: none;
+    border: none;
+    color: var(--text-secondary-color);
+    text-decoration: underline;
+    font-size: 0.8rem;
+    cursor: pointer;
+    text-transform: none;
+    width: auto;
+    padding: 0;
+}
+.start-menu .update-check-button:hover {
+    color: var(--text-color);
+}
+
+.form-wrapper {
+  background-color: var(--surface-color);
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.form-title {
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 1.5rem;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+label {
+  font-weight: 700;
+  color: var(--text-secondary-color);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  background-color: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: var(--text-color);
+  font-size: 0.95rem;
+  font-family: 'Audiowide', sans-serif;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(229, 9, 20, 0.2);
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+button {
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s;
+  text-transform: uppercase;
+  width: 100%;
+  letter-spacing: 1px;
+}
+
+.form-wrapper button[type="submit"],
+.form-wrapper .button-secondary {
+    align-self: flex-end;
+    margin-top: 1rem;
+    width: auto;
+}
+
+button:hover {
+  background-color: var(--primary-variant-color);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button:disabled {
+    background-color: #555;
+    color: #999;
+    cursor: not-allowed;
+}
+
+.button-secondary {
+    background-color: transparent;
+    border: 1px solid var(--text-secondary-color);
+    color: var(--text-secondary-color);
+}
+.button-secondary:hover {
+    background-color: var(--surface-color);
+    color: #fff;
+    border-color: #fff;
+}
+
+.divider {
+    text-align: center;
+    margin: 1.5rem 0;
+    color: var(--text-secondary-color);
+    font-weight: 700;
+}
+
+.idea-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.idea-form button {
+    margin-top: 0.5rem;
+    width: 100%;
+}
+
+/* Suggestions styles */
+.suggestions-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.suggestion-card {
+    background-color: var(--surface-color);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    transition: border-color 0.3s;
+}
+.suggestion-card:hover {
+    border-color: var(--primary-color);
+}
+.suggestion-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+.suggestion-card p {
+    margin-bottom: 0.3rem;
+    color: var(--text-secondary-color);
+}
+.suggestion-card p strong {
+    color: var(--text-color);
+}
+.suggestion-card.character-card p {
+    margin-bottom: 0.5rem;
+}
+
+.suggestion-card button {
+    margin-top: 1rem;
+    width: 100%;
+}
+.suggestion-controls {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+#game-view {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 4rem);
+    max-height: 90vh;
+}
+
+.game-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+#story-log {
+  flex-grow: 1;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+  scroll-behavior: smooth;
+}
+
+.log-entry {
+    margin-bottom: 1rem;
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+.log-entry.ai {
+  color: var(--text-color);
+  text-align: left;
+}
+
+.log-entry.player {
+  color: var(--primary-color);
+  font-style: italic;
+  text-align: right;
+  font-weight: 700;
+}
+
+.log-entry.system {
+    color: var(--text-secondary-color);
+    font-style: italic;
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+/* NPC and Dialogue styling */
+.npc-name {
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.dialogue {
+    padding: 0.5rem 0.75rem;
+    margin: 0.5rem 0;
+    border-left: 3px solid; /* Color is set inline */
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 0 4px 4px 0;
+}
+
+.dialogue-content {
+    font-style: italic;
+}
+
+#game-input-form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+#game-input {
+    flex-grow: 1;
+}
+
+#game-input-form button {
+    flex-shrink: 0;
+    width: auto;
+}
+
+.loading-indicator {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.loading-overlay {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 1000;
+}
+
+.loading-overlay p {
+    color: var(--text-color);
+    font-size: 1rem;
+}
+
+.spinner {
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  border-left-color: var(--primary-color);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  animation: spin 1s linear infinite;
+}
+
+.loading-overlay .spinner {
+    width: 40px;
+    height: 40px;
+    border-width: 4px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Modal styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 1rem;
+}
+.modal-content {
+    background: var(--surface-color);
+    padding: 1.5rem 2rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    text-align: left;
+}
+
+.modal-content h3 {
+    text-align: center;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+}
+
+.modal-content p {
+    color: var(--text-secondary-color);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.modal-content ul {
+    list-style-position: inside;
+    padding-left: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+.modal-content li {
+    margin-bottom: 0.5rem;
+}
+.modal-content strong {
+    color: var(--text-color);
+}
+.modal-close-button {
+    width: auto;
+    padding: 0.6rem 2rem;
+    display: block;
+    margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+    body {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+    #root {
+        margin: 0;
+        padding: 0.5rem;
+    }
+    #game-view {
+        height: calc(100vh - 1rem);
+    }
+    .modal-content {
+        padding: 1.5rem;
+    }
+}
